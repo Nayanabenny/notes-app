@@ -18,12 +18,14 @@
     <input id="text" placeholder="Write a note" required>
     <button>Add</button>
   </form>
+  <p id="count"></p>
   <ul id="notes"></ul>
   <script>
     const list = document.getElementById('notes');
     const input = document.getElementById('text');
     async function load() {
       const notes = await (await fetch('/api/notes')).json();
+      document.getElementById('count').textContent = `Total notes: ${notes.length}`;
       list.replaceChildren(...notes.map((note) => {
         const li = document.createElement('li');
         li.textContent = note.text;
